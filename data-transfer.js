@@ -3,11 +3,16 @@
 
   const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
   const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+  const isDateKey = (value) => {
+    if (typeof value !== "string" || !DATE_KEY.test(value)) return false;
+    const parsed = new Date(value + "T00:00:00.000Z");
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  };
 
   function sanitizeDailyMap(value) {
     if (!isRecord(value)) return {};
     return Object.fromEntries(Object.entries(value)
-      .filter(([date, count]) => DATE_KEY.test(date) && Number.isInteger(count) && count >= 0 && count <= 100000));
+      .filter(([date, count]) => isDateKey(date) && Number.isInteger(count) && count >= 0 && count <= 100000));
   }
 
   function sanitizeState(candidate, defaults) {
@@ -31,7 +36,7 @@
       : (Array.isArray(base.tasks) ? base.tasks.map((task) => ({ ...task })) : []);
 
     const validDays = Array.isArray(candidate.streakDays)
-      ? [...new Set(candidate.streakDays.filter((day) => typeof day === "string" && DATE_KEY.test(day)))].slice(-366)
+      ? [...new Set(candidate.streakDays.filter(isDateKey))].slice(-366)
       : [];
 
     return {
