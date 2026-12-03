@@ -61,7 +61,10 @@ const elements = {
     nameInput: get("name-input"),
     closeNameDialog: get("close-name-dialog"),
     cancelName: get("cancel-name"),
-    toast: get("toast")
+    toast: get("toast"),
+    exportDataButton: get("export-data"),
+    importDataButton: get("import-data"),
+    importFileInput: get("import-file")
 };
 
 function localDateKey(date) {
@@ -559,6 +562,61 @@ function saveName(event) {
     showToast(`Welcome to your study space, ${name}.`);
 }
 
+
+function exportStudyBackup() {
+    try {
+        const backup = FocusForgeData.createBackup(state);
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "focusforge-backup-" + localDateKey(new Date()) + ".json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Your study backup has been downloaded.");
+    } catch (error) {
+        console.error("Could not export FocusForge data:", error);
+        showToast("The backup could not be created.");
+    }
+}
+
+async function importStudyBackup(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (file.size > 1000000) {
+        showToast("Choose a backup file smaller than 1 MB.");
+        event.target.value = "";
+        return;
+    }
+
+    try {
+        const payload = JSON.parse(await file.text());
+        const importedState = FocusForgeData.readBackup(payload, createDefaultState());
+        if (!window.confirm("Importing this backup will replace the study data currently saved in this browser. Continue?")) {
+            return;
+        }
+
+        pauseTimer();
+        state = importedState;
+        saveState();
+        applyTheme();
+        renderProfile();
+        renderTasks();
+        renderStats();
+        renderTimerSettings();
+        setTimerMode(activeMode);
+        updateTimerFace();
+        showToast("Your study backup has been restored.");
+    } catch (error) {
+        console.error("Could not import FocusForge data:", error);
+        showToast(error instanceof SyntaxError ? "That file is not valid JSON." : "This backup is invalid or unsupported.");
+    } finally {
+        event.target.value = "";
+    }
+}
+
 function initialize() {
     applyTheme();
     renderProfile();
@@ -598,6 +656,9 @@ function initialize() {
     elements.closeTimerSettings?.addEventListener("click", () => closeDialog(elements.timerSettingsDialog));
     elements.timerSettingsForm?.addEventListener("submit", saveTimerSettings);
     elements.notificationsButton?.addEventListener("click", toggleNotifications);
+    elements.exportDataButton?.addEventListener("click", exportStudyBackup);
+    elements.importDataButton?.addEventListener("click", () => elements.importFileInput?.click());
+    elements.importFileInput?.addEventListener("change", importStudyBackup);
     for (const button of elements.modeButtons) {
         button.addEventListener("click", () => setTimerMode(button.dataset.mode));
     }

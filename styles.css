@@ -447,3 +447,5 @@ body[data-theme="dark"] .chart-note { border-color: #39344c; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.data-tools-panel{margin-top:24px}.data-tools-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 12px}.data-tools-actions button{min-width:160px}

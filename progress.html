@@ -7,6 +7,7 @@
     <meta name="description" content="See your FocusForge study streak and focus rhythm for the week.">
     <title>My progress — FocusForge</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="data-transfer.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 <body data-page="progress">
@@ -31,6 +32,12 @@
                 <article class="stat-card stat-streak"><div class="stat-top"><span class="stat-icon streak-icon" aria-hidden="true">✦</span><span class="stat-label">DAY STREAK</span></div><p class="stat-value"><span id="day-streak">0</span><small id="streak-unit">days</small></p><p class="stat-foot">Keep your momentum going</p><span class="stat-decoration" aria-hidden="true">✦</span></article>
             </section>
             <section class="panel progress-panel progress-page-panel" aria-labelledby="progress-title"><div class="panel-heading progress-heading"><div><p class="eyebrow">CONSISTENCY OVER PERFECTION</p><h2 id="progress-title">Your weekly rhythm <span class="heading-spark" aria-hidden="true">✳</span></h2></div><div class="week-total"><strong id="week-total">0</strong><span>MIN THIS WEEK</span></div></div><p class="chart-intro">Your focus minutes for the last seven days. Every bar represents time you chose to show up.</p><div class="week-chart" id="week-chart" aria-label="Focus minutes for the last seven days"></div><p class="chart-note"><span aria-hidden="true">✳</span> Your progress belongs to you. Keep moving at your own pace.</p></section>
+            <section class="panel data-tools-panel" aria-labelledby="data-tools-title">
+                <div class="panel-heading"><div><p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h2 id="data-tools-title">Back up your study space</h2></div></div>
+                <p class="chart-intro">Download a JSON backup of your tasks, theme, timer settings and study progress. You can import it on another browser or device later.</p>
+                <div class="data-tools-actions"><button class="primary-button" id="export-data" type="button">Download backup <span aria-hidden="true">↓</span></button><button class="secondary-button" id="import-data" type="button">Import backup <span aria-hidden="true">↑</span></button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+                <p class="chart-note">Importing replaces the current study data in this browser. Notifications stay disabled until you enable them again. Your file is processed locally and is not uploaded.</p>
+            </section>
             <footer class="page-footer"><span><span class="footer-mark" aria-hidden="true">✳</span> Built for your next small win.</span><span>Your progress stays on this device.</span></footer>
         </main>
     </div>
