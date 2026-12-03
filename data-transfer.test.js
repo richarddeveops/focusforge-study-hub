@@ -33,9 +33,9 @@ test("sanitizes tasks, duplicate IDs and invalid daily values", () => {
       { id: "b", title: "", subject: "Math", done: false },
       null
     ],
-    focusMinutes: { "2026-12-03": 35, "not-a-date": 20, "2026-12-02": -4, "2026-12-01": 2.5 },
+    focusMinutes: { "2026-12-03": 35, "not-a-date": 20, "2026-12-02": -4, "2026-12-01": 2.5, "2026-99-99": 10 },
     completedSessions: { "2026-12-03": 2 },
-    streakDays: ["2026-12-03", "bad", "2026-12-03"]
+    streakDays: ["2026-12-03", "bad", "2026-99-99", "2026-12-03"]
   }, defaults);
   assert.deepEqual(state.tasks, [{ id: "a", title: "Read chapter", subject: "Web", done: false }]);
   assert.deepEqual(state.focusMinutes, { "2026-12-03": 35 });
